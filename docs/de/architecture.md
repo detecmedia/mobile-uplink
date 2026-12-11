@@ -10,9 +10,9 @@ Android-App ─────────────┘
 
 ## Verbindungspriorität
 
-1. DSL/Ethernet als Standard
-2. USB-Tethering als erster manueller Fallback
-3. WLAN-Hotspot als zweiter manueller Fallback
+1. USB-Tethering als erster manueller Uplink
+2. WLAN-Hotspot als zweiter manueller Uplink
+3. DSL/Ethernet als Rückfallroute
 
 Das Handy wird manuell in den jeweiligen Modus versetzt. Der Raspberry Pi konfiguriert die erkannte Schnittstelle per DHCP und wählt die Standardroute anhand der Routenmetriken.
 

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+  <title id="title">Mobile Uplink network topology</title>
+  <desc id="desc">Speedport and phone uplinks connect to a Raspberry Pi, which serves the local network.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 z" fill="#2563eb"/></marker></defs>
+  <rect width="1100" height="470" fill="#f8fafc"/>
+  <g font-family="Arial, sans-serif" fill="#0f172a">
+    <rect x="55" y="55" width="230" height="105" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><text x="170" y="95" text-anchor="middle" font-size="24" font-weight="700">Speedport</text><text x="170" y="125" text-anchor="middle" font-size="18">DSL · VLAN 10</text>
+    <rect x="55" y="205" width="230" height="105" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/><text x="170" y="245" text-anchor="middle" font-size="24" font-weight="700">Android-Handy</text><text x="170" y="275" text-anchor="middle" font-size="18">USB-Tethering</text>
+    <rect x="55" y="355" width="230" height="75" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><text x="170" y="400" text-anchor="middle" font-size="20">Handy-Hotspot · WLAN</text>
+    <rect x="420" y="145" width="260" height="180" rx="18" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><text x="550" y="200" text-anchor="middle" font-size="28" font-weight="700" fill="white">Raspberry Pi</text><text x="550" y="235" text-anchor="middle" font-size="19" fill="#bae6fd">server.lan</text><text x="550" y="275" text-anchor="middle" font-size="18" fill="#bbf7d0">automatische Route</text><text x="550" y="303" text-anchor="middle" font-size="16" fill="#e2e8f0">usb0 · eth0.10 · wlan0</text>
+    <rect x="815" y="145" width="230" height="180" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/><text x="930" y="195" text-anchor="middle" font-size="24" font-weight="700">Heimnetz</text><text x="930" y="235" text-anchor="middle" font-size="18">PC · Drucker</text><text x="930" y="265" text-anchor="middle" font-size="18">Home Assistant</text><text x="930" y="295" text-anchor="middle" font-size="18">VPN-Clients</text>
+  </g>
+  <g stroke="#2563eb" stroke-width="5" fill="none" marker-end="url(#arrow)"><path d="M285 108 H420"/><path d="M285 257 H420"/><path d="M285 392 H360 Q390 392 390 330 V300 H420"/><path d="M680 235 H815"/></g>
+  <g font-family="Arial, sans-serif" font-size="16" font-weight="700"><text x="330" y="96" fill="#2563eb">eth0.10</text><text x="330" y="245" fill="#16a34a">usb0 · bevorzugt</text><text x="300" y="380" fill="#d97706">wlan0 · Fallback</text></g>
+</svg>

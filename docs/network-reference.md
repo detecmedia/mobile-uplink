@@ -18,9 +18,9 @@ The original live installation was observed with the following behavior:
 
 | Interface | Current live behavior | Public target |
 |---|---|---|
-| `eth0.10` | DSL/VLAN, metric 200 | metric 50 |
-| `usb0` | DHCP, metric 50 | metric 100 |
-| `wlan0` | saved hotspot profile but `never-default` | metric 150 and default route allowed |
+| `eth0.10` | DSL/VLAN, metric 200 | metric 200 |
+| `usb0` | DHCP, metric 50 | metric 50 |
+| `wlan0` | saved hotspot profile but `never-default` | metric 100 and default route allowed |
 
 This difference is intentional in the repository: the live setup is preserved as a reference, while the public templates describe the desired generic failover behavior. No private addresses or credentials are included here.
 
