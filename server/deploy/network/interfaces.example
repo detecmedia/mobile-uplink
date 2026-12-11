@@ -13,5 +13,5 @@ iface eth0 inet static
 # USB tethering. The phone is enabled manually; DHCP is automatic here.
 allow-hotplug usb0
 iface usb0 inet dhcp
-    metric 100
+    metric 50
 

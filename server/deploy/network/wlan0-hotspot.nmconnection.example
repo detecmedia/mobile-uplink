@@ -14,7 +14,7 @@ psk=${HOTSPOT_PASSWORD}
 
 [ipv4]
 method=auto
-route-metric=150
+route-metric=100
 never-default=false
 
 [ipv6]

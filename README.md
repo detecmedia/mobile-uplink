@@ -4,9 +4,11 @@
 
 **Development workflow:** [English](docs/development-workflow.md) · [Deutsch](docs/development-workflow.de.md)
 
+**Beginner guide:** [Getting started](docs/getting-started.md) · [Deutsch](docs/getting-started.de.md)
+
 Raspberry Pi internet failover using USB tethering or a mobile Wi-Fi hotspot, with an Android companion app and web-based connection monitoring.
 
-The intended setup keeps DSL/Ethernet as the primary uplink. USB tethering and a phone Wi-Fi hotspot can be enabled manually; the Raspberry Pi then selects the best active uplink automatically.
+The intended setup keeps the phone uplinks primary when manually enabled: USB tethering first, phone Wi-Fi hotspot second, and DSL/Ethernet as the Speedport fallback. The Raspberry Pi selects the best active uplink automatically.
 
 ## Repository layout
 

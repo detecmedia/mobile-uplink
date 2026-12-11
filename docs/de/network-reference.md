@@ -12,9 +12,9 @@ Der Benutzer aktiviert USB-Tethering oder den Handy-Hotspot manuell. Der Raspber
 
 | Rolle | Schnittstelle | Aktivierung | Zielmetrik |
 |---|---|---|---:|
-| DSL/Ethernet | `eth0.10` | automatisch | 50 |
-| USB-Tethering | `usb0` | manuell am Handy | 100 |
-| WLAN-Hotspot | `wlan0` | manuell am Handy und Server | 150 |
+| USB-Tethering | `usb0` | manuell am Handy, DHCP am Pi | 50 |
+| WLAN-Hotspot | `wlan0` | manuell am Handy und Server | 100 |
+| DSL/Ethernet | `eth0.10` | automatisch | 200 |
 
 Die Live-Referenz kann davon abweichen. Öffentliche Vorlagen enthalten keine privaten IP-Adressen, WLAN-Schlüssel oder Gerätekennungen.
 

@@ -12,6 +12,7 @@ Initial status fields:
   "timestamp": "2026-12-11T00:00:00Z",
   "online": true,
   "usb_tethering": false,
+  "hotspot_enabled": false,
   "wifi_enabled": false,
   "wifi_hotspot": false,
   "mobile_data": true,
