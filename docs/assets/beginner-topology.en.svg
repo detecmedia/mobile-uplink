@@ -67,7 +67,7 @@
     <text x="990" y="625">Laptop</text>
     <text x="1180" y="625">Home Assistant</text>
     <text x="1320" y="610">TV / IoT</text>
-    <text x="555" y="745">Ports, Link-LEDs und VLAN 10</text>
+    <text x="555" y="745">Ports, link LEDs, and VLAN 10</text>
   </g>
 
   <!-- Switch -->
