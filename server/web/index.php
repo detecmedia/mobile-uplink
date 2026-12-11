@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 $allowed = [
+    // The Speedport uplink is the persistent VLAN 10 profile on eth0.
     'speedport' => ['label' => 'Speedport', 'iface' => 'eth0.10'],
     'handy' => ['label' => 'Handy / USB', 'iface' => 'usb0'],
     'hotspot' => ['label' => 'Handy-Hotspot / WLAN', 'iface' => 'wlan0'],
@@ -90,10 +91,12 @@ if (isset($allowed[$test])) {
     $iface = $allowed[$test]['iface'];
     if (interfaceUp($iface)) {
         $bytesToDownload = 1000000;
+        $downloadIp = resolveForInterface($iface, 'speed.cloudflare.com');
         $samples = [];
-        $download = function (int $bytes) use ($iface): string {
+        $download = function (int $bytes) use ($iface, $downloadIp): string {
+            if (!$downloadIp) return '';
             $cacheBust = rawurlencode((string)microtime(true));
-            return runCommand("curl -4 --interface " . escapeshellarg($iface) . " -L --max-time 30 -o /dev/null -sS -w '%{speed_download} %{time_total} %{http_code}' 'https://speed.cloudflare.com/__down?bytes=" . $bytes . "&r=" . $cacheBust . "'");
+            return runCommand("curl -4 --interface " . escapeshellarg($iface) . " --resolve speed.cloudflare.com:443:" . escapeshellarg($downloadIp) . " -L --max-time 30 -o /dev/null -sS -w '%{speed_download} %{time_total} %{http_code}' 'https://speed.cloudflare.com/__down?bytes=" . $bytes . "&r=" . $cacheBust . "'");
         };
         for ($i = 0; $i < 3; $i++) {
             $raw = $download($bytesToDownload);

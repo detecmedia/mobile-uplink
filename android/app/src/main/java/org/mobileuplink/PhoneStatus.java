@@ -40,4 +40,12 @@ public final class PhoneStatus {
                 + "\nInternet validiert: " + (internetValidated ? "JA" : "NEIN")
                 + "\nAktiver Weg: " + (usbTransport ? "USB" : (wifiTransport ? "WLAN" : "Mobil/sonstig"));
     }
+
+    public String toJson() {
+        return "{\"wifi_enabled\":" + wifiEnabled
+                + ",\"internet_validated\":" + internetValidated
+                + ",\"usb_transport\":" + usbTransport
+                + ",\"wifi_transport\":" + wifiTransport
+                + ",\"warning\":\"" + (usbTransport && wifiEnabled ? "WLAN ist trotz USB-Tethering aktiv" : "") + "\"}";
+    }
 }
