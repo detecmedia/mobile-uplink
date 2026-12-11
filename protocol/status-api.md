@@ -1,5 +1,7 @@
 # Status API
 
+**Documentation:** [Deutsch / German](status-api.de.md)
+
 The server and Android app need an authenticated, local-first status protocol.
 
 Initial status fields:
