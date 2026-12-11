@@ -6,7 +6,9 @@
 
 Raspberry-Pi-Internet-Fallback über USB-Tethering oder den WLAN-Hotspot eines Mobiltelefons – mit Android-Begleit-App und Weboberfläche zur Überwachung.
 
-![Architektur von Mobile Uplink](docs/assets/social-preview.svg)
+![Mobile-Uplink-Einsteiger-Netzwerk](docs/assets/beginner-topology.svg)
+
+Zusätzlich: [kompakte Architektur-Grafik](docs/assets/social-preview.svg)
 
 Mobile Uplink richtet sich an Heimnetze, kleine Labore und entfernte
 Raspberry-Pi-Installationen mit einer schlechten oder unzuverlässigen

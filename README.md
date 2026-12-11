@@ -8,7 +8,9 @@
 
 Raspberry Pi internet failover using USB tethering or a mobile Wi-Fi hotspot, with an Android companion app and web-based connection monitoring.
 
-![Mobile Uplink architecture](docs/assets/social-preview.svg)
+![Mobile Uplink beginner topology](docs/assets/beginner-topology.svg)
+
+Detailed project overview: [architecture diagram](docs/assets/social-preview.svg)
 
 Mobile Uplink is for homes, small labs, and remote Raspberry Pi installations
 with a poor or unreliable internet connection. When the normal line is not
