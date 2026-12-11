@@ -1,5 +1,7 @@
 # Mobile Uplink
 
+**Entwicklungsworkflow:** [Deutsch](docs/development-workflow.md) · [English](docs/development-workflow.en.md)
+
 Raspberry-Pi-Internet-Fallback über USB-Tethering oder den WLAN-Hotspot eines Mobiltelefons – mit Android-Begleit-App und Weboberfläche zur Überwachung.
 
 DSL/Ethernet bleibt die Hauptverbindung. USB-Tethering und WLAN-Hotspot werden am Handy manuell aktiviert; der Raspberry Pi erkennt die verfügbaren Leitungen und wählt automatisch die aktive Route.
