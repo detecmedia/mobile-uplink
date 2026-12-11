@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 $allowed = [
-    // The Speedport uplink is eth0 on the current server after reboot.
-    'speedport' => ['label' => 'Speedport', 'iface' => 'eth0'],
+    // The Speedport uplink is the persistent VLAN 10 profile on eth0.
+    'speedport' => ['label' => 'Speedport', 'iface' => 'eth0.10'],
     'handy' => ['label' => 'Handy / USB', 'iface' => 'usb0'],
     'hotspot' => ['label' => 'Handy-Hotspot / WLAN', 'iface' => 'wlan0'],
 ];
@@ -119,7 +119,7 @@ foreach ($allowed as $key => $entry) {
 $route = runCommand("ip route get 1.1.1.1 | head -1");
 $routeInfo = routeSummary($route);
 $wifi = wifiQuality('wlan0');
-$trafficIfaces = ['eth0' => 'Speedport', 'eth0.20' => 'VLAN 20', 'usb0' => 'Handy / USB', 'wlan0' => 'Handy-Hotspot / WLAN'];
+$trafficIfaces = ['eth0.10' => 'Speedport', 'eth0.20' => 'VLAN 20', 'usb0' => 'Handy / USB', 'wlan0' => 'Handy-Hotspot / WLAN', 'eth0' => 'Gesamt'];
 $traffic = [];
 foreach ($trafficIfaces as $iface => $label) {
     $traffic[$iface] = ['label' => $label, 'up' => interfaceUp($iface)] + interfaceTraffic($iface);
