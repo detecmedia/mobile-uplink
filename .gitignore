@@ -1,0 +1,13 @@
+.env
+.env.*
+*.local
+*.secret
+*.key
+*.pem
+secrets/
+build/
+dist/
+.gradle/
+local.properties
+server/reference/live/
+

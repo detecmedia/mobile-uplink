@@ -1,0 +1,12 @@
+# Architecture
+
+```text
+DSL/Ethernet ─┐
+USB tethering ├─> Raspberry Pi route selector ─> LAN clients
+Wi-Fi hotspot ┘             │
+                            ├─> web status page
+Android companion app ──────┘
+```
+
+WireGuard is intentionally outside the core project. It is an optional consumer of whichever uplink is currently available, not a way to communicate when all uplinks are down.
+

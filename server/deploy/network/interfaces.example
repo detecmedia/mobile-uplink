@@ -1,0 +1,17 @@
+# Public template for /etc/network/interfaces
+
+source /etc/network/interfaces.d/*
+
+# Base Ethernet. The VLAN profile may be managed separately by NetworkManager.
+allow-hotplug eth0
+iface eth0 inet static
+    address ${LAN_ADDRESS}
+    netmask ${LAN_NETMASK}
+    gateway ${LAN_GATEWAY}
+    metric 300
+
+# USB tethering. The phone is enabled manually; DHCP is automatic here.
+allow-hotplug usb0
+iface usb0 inet dhcp
+    metric 100
+
