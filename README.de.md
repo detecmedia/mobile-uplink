@@ -45,6 +45,12 @@ Das Repository enthält absichtlich nur Vorlagen und Beispiele. WLAN-Passwörter
 Tokens, private Schlüssel, Handy-Seriennummern und private IP-Pläne gehören
 nicht in Git.
 
+## Fragen und Unterstützung
+
+Fragen, Fehlerberichte und Verbesserungsvorschläge können gerne als
+[GitHub-Issue](https://github.com/detecmedia/mobile-uplink/issues) eingereicht
+werden.
+
 Die normale Leitung und die Handy-Uplinks sind alternative Upstream-Wege. Der
 Raspberry Pi verteilt intern weiterhin seine eigene Gateway-Adresse per DHCP.
 Die Clients behalten deshalb ihre Verbindung zum Pi; nur die vom Pi verwendete
