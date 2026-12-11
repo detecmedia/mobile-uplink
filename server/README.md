@@ -1,5 +1,7 @@
 # Raspberry Pi server
 
+**Documentation:** [Deutsch / German](README.de.md)
+
 This part contains the generic server-side implementation:
 
 - uplink detection and route priority

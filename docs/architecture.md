@@ -1,5 +1,7 @@
 # Architecture
 
+**Dokumentation:** [Deutsch](de/architecture.md)
+
 ```text
 DSL/Ethernet ─┐
 USB tethering ├─> Raspberry Pi route selector ─> LAN clients

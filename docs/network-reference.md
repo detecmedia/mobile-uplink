@@ -1,5 +1,7 @@
 # Network reference
 
+**Dokumentation:** [Deutsch](de/network-reference.md)
+
 The first reference deployment is a Raspberry Pi that serves the local network and has three possible internet uplinks:
 
 1. DSL through a tagged Ethernet/VLAN connection
