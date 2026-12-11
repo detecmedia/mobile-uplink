@@ -24,3 +24,6 @@ Replace all placeholders before installation:
 
 Never commit a real Wi-Fi password, token, phone serial number or private key.
 
+The `dhclient-usb0-default-route` hook keeps the DHCP-provided USB-tethering
+gateway as the preferred default route (metric 50). It is deliberately based
+on the gateway supplied by DHCP; no phone-specific address is hard-coded.

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Install as /etc/dhcp/dhclient-exit-hooks.d/usb0-default-route.
+# DHCP supplies the phone gateway, but on some tethering leases the default
+# route is not installed. Keep USB tethering preferred over the DSL route.
+
+[ "${interface:-}" = usb0 ] || exit 0
+[ "${reason:-}" = BOUND ] || [ "${reason:-}" = RENEW ] || [ "${reason:-}" = REBIND ] || exit 0
+[ -n "${new_routers:-}" ] || exit 0
+
+for router in $new_routers; do
+    /sbin/ip -4 route replace default via "$router" dev usb0 metric 50
+    break
+done
