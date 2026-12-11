@@ -8,7 +8,7 @@
 
 Raspberry Pi internet failover using USB tethering or a mobile Wi-Fi hotspot, with an Android companion app and web-based connection monitoring.
 
-![Mobile Uplink beginner topology](docs/assets/beginner-topology.svg)
+![Mobile Uplink beginner topology](docs/assets/beginner-topology.en.svg)
 
 Detailed project overview: [architecture diagram](docs/assets/social-preview.svg)
 

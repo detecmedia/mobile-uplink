@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" role="img" aria-labelledby="title desc">
+  <title id="title">Mobile Uplink beginner network</title>
+  <desc id="desc">Three internet uplinks reach the Raspberry Pi: USB tethering, phone Wi-Fi hotspot, and Speedport DSL through a VLAN-aware switch. The Raspberry Pi is the only gateway for LAN clients.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#16a34a"/></marker>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d97706"/></marker>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9333ea"/></marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity=".18"/></filter>
+  </defs>
+  <rect width="1500" height="900" fill="#f8fafc"/>
+  <rect x="40" y="145" width="350" height="640" rx="28" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="420" y="145" width="450" height="640" rx="28" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="900" y="145" width="550" height="640" rx="28" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="2"/>
+  <text x="80" y="180" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#64748b">INTERNET UPLINKS</text>
+  <text x="460" y="180" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#64748b">DISTRIBUTION</text>
+  <text x="940" y="180" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#64748b">YOUR INTERNAL NETWORK</text>
+  <text x="70" y="72" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#0f172a">Mobile Uplink – Beginner Network</text>
+  <text x="72" y="112" font-family="Arial,sans-serif" font-size="23" fill="#475569">Three internet paths · one Raspberry Pi gateway for the LAN</text>
+
+  <!-- WAN sources -->
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="70" y="205" width="260" height="310" rx="30" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>
+    <rect x="155" y="225" width="90" height="8" rx="4" fill="#0284c7"/>
+    <circle cx="200" cy="480" r="8" fill="#0284c7"/>
+    <text x="200" y="285" font-size="30" font-weight="700" fill="#0c4a6e">Android phone</text>
+    <text x="200" y="340" font-size="21" fill="#075985">USB tethering</text>
+    <text x="200" y="372" font-size="19" fill="#0369a1">USB · WAN 1</text>
+    <line x1="110" y1="400" x2="290" y2="400" stroke="#7dd3fc" stroke-width="2"/>
+    <text x="200" y="440" font-size="21" fill="#9a3412">Wi-Fi hotspot</text>
+    <text x="200" y="472" font-size="19" fill="#c2410c">Wi-Fi · WAN 2</text>
+
+    <rect x="70" y="625" width="260" height="150" rx="18" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
+    <text x="200" y="675" font-size="28" font-weight="700" fill="#334155">Speedport</text>
+    <text x="200" y="713" font-size="21" fill="#475569">DSL / Internet</text>
+    <text x="200" y="745" font-size="19" fill="#475569">Ethernet · WAN 3</text>
+  </g>
+
+  <!-- Friendly device details -->
+  <g stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- phone antenna and USB plug -->
+    <path d="M92 250 q-18 -18 0 -36 M105 250 q-12 -12 0 -24" stroke="#0284c7"/>
+    <path d="M330 285 h34 v-12 h24 v24 h-24 v-12 h-34" stroke="#2563eb"/>
+    <!-- switch ports -->
+    <rect x="550" y="655" width="250" height="62" rx="8" fill="#334155" stroke="#1e293b"/>
+    <path d="M570 674h18v12h-18z M600 674h18v12h-18z M630 674h18v12h-18z M660 674h18v12h-18z M690 674h18v12h-18z M720 674h18v12h-18z M750 674h18v12h-18z" fill="#22c55e" stroke="none"/>
+    <circle cx="780" cy="680" r="5" fill="#facc15" stroke="none"/>
+    <!-- raspberry pi board -->
+    <rect x="970" y="395" width="280" height="135" rx="12" fill="#86efac" stroke="#166534"/>
+    <rect x="1005" y="425" width="70" height="55" rx="4" fill="#166534" stroke="none"/>
+    <rect x="1110" y="418" width="110" height="10" rx="4" fill="#166534" stroke="none"/>
+    <rect x="1110" y="440" width="80" height="10" rx="4" fill="#166534" stroke="none"/>
+    <circle cx="1195" cy="485" r="7" fill="#facc15" stroke="none"/>
+    <!-- laptop -->
+    <path d="M1010 650 h120 v78 h-120z M990 738 h160" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <!-- home assistant / small server -->
+    <rect x="1180" y="640" width="82" height="100" rx="12" fill="#fde68a" stroke="#b45309"/>
+    <circle cx="1221" cy="675" r="17" fill="#f59e0b" stroke="none"/>
+    <path d="M1206 710h30 M1206 722h30" stroke="#b45309"/>
+    <!-- TV -->
+    <rect x="1300" y="625" width="110" height="70" rx="8" fill="#c4b5fd" stroke="#6d28d9"/>
+    <path d="M1345 695v25h20 M1330 720h50" stroke="#6d28d9"/>
+    <!-- phone charging / cable details -->
+    <path d="M205 515 q0 40 75 40 q25 0 25 30" stroke="#2563eb" stroke-dasharray="6 7"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="17" fill="#475569">
+    <text x="990" y="625">Laptop</text>
+    <text x="1180" y="625">Home Assistant</text>
+    <text x="1320" y="610">TV / IoT</text>
+    <text x="555" y="745">Ports, Link-LEDs und VLAN 10</text>
+  </g>
+
+  <!-- Switch -->
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="510" y="600" width="330" height="190" rx="18" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+    <text x="675" y="655" font-size="29" font-weight="700" fill="#1e293b">Managed Switch</text>
+    <text x="675" y="695" font-size="20" fill="#334155">VLAN-aware</text>
+    <text x="675" y="732" font-size="19" fill="#475569">Speedport port: untagged VLAN 10</text>
+    <text x="675" y="763" font-size="19" fill="#475569">Raspberry Pi port: tagged VLAN 10</text>
+  </g>
+
+  <!-- Pi -->
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="930" y="330" width="360" height="260" rx="24" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>
+    <text x="1110" y="395" font-size="36" font-weight="700" fill="#14532d">Raspberry Pi</text>
+    <text x="1110" y="438" font-size="23" fill="#166534">server.lan</text>
+    <text x="1110" y="483" font-size="21" fill="#166534">only gateway for the LAN</text>
+    <text x="1110" y="522" font-size="19" fill="#166534">usb0 · wlan0 · eth0.10 + eth0.20</text>
+    <text x="1110" y="557" font-size="19" fill="#166534">DHCP · routing · web status</text>
+  </g>
+
+  <!-- Clients -->
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="1100" y="690" width="150" height="95" rx="14" fill="#ede9fe" stroke="#9333ea" stroke-width="3"/>
+    <text x="1175" y="730" font-size="22" font-weight="700" fill="#581c87">PC</text>
+    <text x="1175" y="760" font-size="17" fill="#6b21a8">DHCP client</text>
+    <rect x="1280" y="690" width="150" height="95" rx="14" fill="#ede9fe" stroke="#9333ea" stroke-width="3"/>
+    <text x="1355" y="730" font-size="22" font-weight="700" fill="#581c87">Home Assistant</text>
+    <text x="1355" y="760" font-size="17" fill="#6b21a8">DHCP client</text>
+  </g>
+
+  <!-- Connections -->
+  <path d="M330 245 C560 245 700 300 930 400" fill="none" stroke="#2563eb" stroke-width="6" marker-end="url(#arrow-blue)"/>
+  <text x="525" y="250" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#1d4ed8">USB cable → usb0</text>
+  <path d="M330 440 C560 440 700 430 930 455" fill="none" stroke="#d97706" stroke-width="6" stroke-dasharray="14 10" marker-end="url(#arrow-orange)"/>
+  <text x="515" y="405" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#b45309">Wi-Fi → wlan0</text>
+  <path d="M330 700 H510" fill="none" stroke="#64748b" stroke-width="7" marker-end="url(#arrow-purple)"/>
+  <text x="350" y="675" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#475569">Ethernet cable</text>
+  <path d="M840 700 C875 700 880 535 930 535" fill="none" stroke="#64748b" stroke-width="7" stroke-dasharray="16 9" marker-end="url(#arrow-purple)"/>
+  <text x="700" y="570" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#475569">Trunk: VLAN 10 + VLAN 20</text>
+  <path d="M840 735 C930 735 980 640 1175 640" fill="none" stroke="#9333ea" stroke-width="6" marker-end="url(#arrow-purple)"/>
+  <path d="M840 750 C970 800 1170 800 1355 640" fill="none" stroke="#9333ea" stroke-width="6" marker-end="url(#arrow-purple)"/>
+  <text x="850" y="805" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#7e22ce">VLAN 20 / LAN · DHCP from Pi</text>
+
+  <!-- Notes -->
+  <rect x="70" y="825" width="1360" height="48" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="750" y="856" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#9a3412">Example: adapt VLAN IDs, switch ports, and gateway addresses to your local setup. Configure IPv6 behind the Pi deliberately.</text>
+</svg>
