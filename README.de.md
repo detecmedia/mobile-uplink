@@ -1,6 +1,6 @@
 # Mobile Uplink
 
-**Entwicklungsworkflow:** [Deutsch](docs/development-workflow.md) · [English](docs/development-workflow.en.md)
+**Entwicklungsworkflow:** [Deutsch](docs/development-workflow.de.md) · [English](docs/development-workflow.md)
 
 Raspberry-Pi-Internet-Fallback über USB-Tethering oder den WLAN-Hotspot eines Mobiltelefons – mit Android-Begleit-App und Weboberfläche zur Überwachung.
 

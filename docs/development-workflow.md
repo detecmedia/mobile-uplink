@@ -1,51 +1,50 @@
 # Development workflow
 
-## Grundregel
+## Rule
 
-Änderungen werden zuerst in einem kurzen Feature-Branch umgesetzt, geprüft und
-anschließend nach `main` gemergt. Nach dem erfolgreichen Merge wird der
-temporäre Branch lokal und remote gelöscht. `main` ist der dauerhaft relevante
-Stand des Projekts.
+Changes are developed in a short-lived feature branch, verified, and merged
+into `main`. After a successful merge, the temporary branch is deleted locally
+and remotely. `main` is the permanent project state.
 
-## Dokumentationspflicht
+## Documentation requirement
 
-Jede funktionale Änderung wird im selben Commit oder im zugehörigen Merge-
-Commit nachvollziehbar dokumentiert. Das betrifft insbesondere:
+Every functional change is documented in the same commit or its merge commit,
+especially:
 
-- Änderungen an Routing, Metriken und automatischen Netzwerk-Hooks
-- Änderungen an der Android-App und ihren Berechtigungen
-- neue HTTP-Endpunkte und deren Live-Antworten
-- manuelle Deploy-Schritte und bekannte Einschränkungen
+- routing, metrics, and automatic network hooks
+- Android app and permission changes
+- new HTTP endpoints and live responses
+- deployment steps and known limitations
 
-Live-Änderungen werden zusätzlich mit einer Sicherung der vorherigen Datei und
-einem kurzen Hinweis in der Commit-Nachricht durchgeführt.
+Live changes also keep a backup of the previous file and explain the change in
+the commit message.
 
-## Aktueller Netzwerkstand
+## Current network state
 
-`eth0.10` ist der persistente Speedport-Uplink mit Metrik 200. `usb0` wird per
-DHCP erkannt und erhält über den DHCP-Hook eine Default-Route mit Metrik 50.
-Damit wird USB bei aktiver Verbindung bevorzugt, während der Speedport als
-Rückfallroute erhalten bleibt. `wlan0` ist ein manueller Hotspot-Uplink.
+`eth0.10` is the persistent Speedport uplink with metric 200. `usb0` is
+configured by DHCP and receives a metric-50 default route from the DHCP hook.
+USB therefore wins while available, while Speedport remains the fallback.
+`wlan0` is a manually enabled phone-hotspot uplink.
 
-## Android-Status
+## Android status
 
-Die App stellt im laufenden Foreground-Service lokal bereit:
+While its foreground service is running, the app provides:
 
 ```text
-http://<handy-gateway>:8787/status
+http://<phone-gateway>:8787/status
 ```
 
-Die Antwort enthält den aktuellen WLAN-, Internet- und Transportstatus als
-JSON. Der Server fragt diesen Endpunkt nur ab, wenn der jeweilige Uplink
-erreichbar ist; die App muss den Server nicht dauerhaft aktiv kontaktieren.
+The endpoint returns the current Wi-Fi, internet, and transport state as JSON.
+The server polls it only when the uplink is reachable; the app does not need to
+push data continuously.
 
-## Build und Deploy
+## Build and deployment
 
-Der Debug-Build wird aus `android/` mit JDK 17 erstellt:
+Build the debug APK from `android/` with JDK 17:
 
 ```text
 ./gradlew assembleDebug
 ```
 
-Ein Deploy auf ein per USB an `server.lan` angeschlossenes Gerät erfolgt nur
-bewusst und wird anschließend per ADB-Start und Statusprüfung verifiziert.
+Deployment to a device connected by USB to `server.lan` is intentional and is
+followed by an ADB launch and status verification.

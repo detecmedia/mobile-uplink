@@ -2,7 +2,7 @@
 
 **Documentation:** [Deutsch / German](README.de.md)
 
-**Development workflow:** [English](docs/development-workflow.en.md) · [Deutsch](docs/development-workflow.md)
+**Development workflow:** [English](docs/development-workflow.md) · [Deutsch](docs/development-workflow.de.md)
 
 Raspberry Pi internet failover using USB tethering or a mobile Wi-Fi hotspot, with an Android companion app and web-based connection monitoring.
 
