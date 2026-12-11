@@ -48,7 +48,7 @@ nicht in Git.
 ## Fragen und Unterstützung
 
 Fragen, Fehlerberichte und Verbesserungsvorschläge können gerne als
-[GitHub-Issue](https://github.com/detecmedia/mobile-uplink/issues) eingereicht
+[GitHub-Issue](https://github.com/detecmedia/rpi-uplink-switcher/issues) eingereicht
 werden.
 
 Die normale Leitung und die Handy-Uplinks sind alternative Upstream-Wege. Der

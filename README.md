@@ -50,7 +50,7 @@ private IP plans.
 ## Questions and support
 
 Questions, bug reports, and improvement ideas are welcome in
-[GitHub Issues](https://github.com/detecmedia/mobile-uplink/issues).
+[GitHub Issues](https://github.com/detecmedia/rpi-uplink-switcher/issues).
 
 The normal line and the phone uplinks are alternative upstream paths. The Pi
 continues to advertise its own LAN gateway through DHCP, so clients keep using
