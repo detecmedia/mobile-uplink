@@ -9,18 +9,25 @@ Raspberry-Pi-Internet-Fallback über USB-Tethering oder den WLAN-Hotspot eines M
 ![Architektur von Mobile Uplink](docs/assets/social-preview.svg)
 
 Mobile Uplink richtet sich an Heimnetze, kleine Labore und entfernte
-Raspberry-Pi-Installationen, die auch bei einer gestörten DSL-Verbindung
-erreichbar bleiben sollen. Die Handy-Uplinks werden manuell aktiviert; der Pi
-wählt die beste verfügbare Route ohne Neustart.
+Raspberry-Pi-Installationen mit einer schlechten oder unzuverlässigen
+Internetleitung. Wenn die normale Leitung nicht ausreicht, wird am Handy
+manuell USB-Tethering oder ein WLAN-Hotspot als alternative Internetverbindung
+aktiviert. Der Raspberry Pi bleibt dabei das einzige bekannte Gateway im
+internen Netz.
 
 ## Wofür ist das gedacht?
 
-- Raspberry-Pi-Gateway bei einer DSL-Störung online halten;
-- USB-Tethering und danach Handy-WLAN-Hotspot bevorzugen;
-- Speedport/VLAN als Rückfallroute behalten;
+- eine schlechte Internetleitung durch USB-Tethering oder einen Handy-Hotspot
+  ergänzen;
+- alle DHCP-Clients dauerhaft über den Raspberry Pi als Gateway betreiben;
+- nur den Upstream des Raspberry Pi zwischen Ethernet, USB und WLAN wechseln,
+  ohne die Clients neu zu konfigurieren;
 - Routen, Schnittstellen, Datenverkehr und Handystatus per Webseite prüfen;
 - WLAN, Hotspot, USB, Internet, Akku und Ladestatus aus der Android-App
   übertragen;
+- IPv6 im Netz hinter dem Raspberry Pi ausdrücklich planen, abschalten oder
+  filtern, damit keine unkontrollierte IPv6-Verbindung am Gateway vorbei
+  entsteht;
 - eine reproduzierbare Installation ohne Veröffentlichung privater Daten
   aufbauen.
 
@@ -36,7 +43,10 @@ Das Repository enthält absichtlich nur Vorlagen und Beispiele. WLAN-Passwörter
 Tokens, private Schlüssel, Handy-Seriennummern und private IP-Pläne gehören
 nicht in Git.
 
-DSL/Ethernet bleibt die Hauptverbindung. USB-Tethering und WLAN-Hotspot werden am Handy manuell aktiviert; der Raspberry Pi erkennt die verfügbaren Leitungen und wählt automatisch die aktive Route.
+Die normale Leitung und die Handy-Uplinks sind alternative Upstream-Wege. Der
+Raspberry Pi verteilt intern weiterhin seine eigene Gateway-Adresse per DHCP.
+Die Clients behalten deshalb ihre Verbindung zum Pi; nur die vom Pi verwendete
+Internetroute ändert sich.
 
 ## Dokumentation
 

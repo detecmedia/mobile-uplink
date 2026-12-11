@@ -16,6 +16,14 @@ fallback route.
 
 The project does not require a reboot when changing uplinks.
 
+## IPv6 on the internal network
+
+The failover logic initially covers IPv4. Check whether router
+advertisements or global IPv6 addresses still reach the clients directly. If
+IPv6 is not intentionally routed through the Raspberry Pi, disable it behind
+the Pi or block it with an appropriate firewall policy. Otherwise a client may
+use a different internet path even when the IPv4 route is correct.
+
 ## Hardware and cables
 
 - Raspberry Pi with Ethernet and a supported Linux distribution

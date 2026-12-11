@@ -16,6 +16,11 @@ Android-App ─────────────┘
 
 Das Handy wird manuell in den jeweiligen Modus versetzt. Der Raspberry Pi konfiguriert die erkannte Schnittstelle per DHCP und wählt die Standardroute anhand der Routenmetriken.
 
+Die DHCP-Clients im internen Netz behalten den Raspberry Pi als Gateway. Nur
+der Upstream des Pi ändert sich. IPv6 darf dabei nicht unkontrolliert parallel
+am Pi vorbei laufen; es muss im lokalen Netz bewusst deaktiviert, gefiltert oder
+vollständig über den Pi geroutet werden.
+
 ## Android-App
 
 Die App liefert Informationen, die der Raspberry Pi allein nicht zuverlässig kennen kann:

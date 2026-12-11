@@ -16,6 +16,15 @@ bleibt als Rückfallroute vorhanden.
 
 Ein Neustart beim Wechsel der Verbindung ist nicht erforderlich.
 
+## IPv6 im internen Netz
+
+Die Umschaltung betrifft zunächst IPv4. Prüfe deshalb, ob Router
+Router Advertisements oder globale IPv6-Adressen weiterhin direkt an die
+Clients verteilen. Wenn IPv6 nicht vollständig über den Raspberry Pi geplant
+ist, muss es im Netz hinter dem Pi deaktiviert oder mit einer passenden
+Firewall-Regel ausgeschlossen werden. Sonst kann ein Client trotz korrekter
+IPv4-Route einen anderen Internetweg verwenden.
+
 ## Hardware und Kabel
 
 - Raspberry Pi mit Ethernet und unterstütztem Linux

@@ -11,18 +11,23 @@ Raspberry Pi internet failover using USB tethering or a mobile Wi-Fi hotspot, wi
 ![Mobile Uplink architecture](docs/assets/social-preview.svg)
 
 Mobile Uplink is for homes, small labs, and remote Raspberry Pi installations
-that must stay reachable when the normal DSL connection is unreliable. The
-phone uplinks are enabled manually; the Pi selects the best available route
-without rebooting.
+with a poor or unreliable internet connection. When the normal line is not
+good enough, USB tethering or a phone Wi-Fi hotspot can be enabled manually as
+an alternative uplink. The Raspberry Pi remains the only known gateway inside
+the local network.
 
 ## Why use it?
 
-- keep a Raspberry Pi gateway online during a DSL outage;
-- prefer Android USB tethering, then a phone Wi-Fi hotspot;
-- keep the Speedport/VLAN connection as a fallback;
+- supplement a poor internet line with Android USB tethering or a phone
+  hotspot;
+- keep all DHCP clients using the Raspberry Pi as their gateway;
+- switch only the Raspberry Pi's upstream between Ethernet, USB, and Wi-Fi,
+  without reconfiguring the clients;
 - inspect routes, interfaces, traffic, and phone status in a web page;
 - use the Android app to report Wi-Fi, hotspot, USB, internet, battery, and
   charging state;
+- explicitly plan, disable, or filter IPv6 behind the Raspberry Pi so clients
+  cannot bypass the gateway through an uncontrolled IPv6 path;
 - build a reproducible setup without publishing passwords or private network
   details.
 
@@ -40,7 +45,9 @@ The public repository deliberately contains templates and examples only. Do
 not commit Wi-Fi passwords, tokens, private keys, phone serial numbers, or
 private IP plans.
 
-The intended setup keeps the phone uplinks primary when manually enabled: USB tethering first, phone Wi-Fi hotspot second, and DSL/Ethernet as the Speedport fallback. The Raspberry Pi selects the best active uplink automatically.
+The normal line and the phone uplinks are alternative upstream paths. The Pi
+continues to advertise its own LAN gateway through DHCP, so clients keep using
+the Pi while only its upstream route changes.
 
 ## Repository layout
 
