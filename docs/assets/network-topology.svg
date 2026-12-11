@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
-  <title id="title">Mobile Uplink network topology</title>
+  <title id="title">RPI Uplink Switcher network topology</title>
   <desc id="desc">Speedport and phone uplinks connect to a Raspberry Pi, which serves the local network.</desc>
   <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 z" fill="#2563eb"/></marker></defs>
   <rect width="1100" height="470" fill="#f8fafc"/>

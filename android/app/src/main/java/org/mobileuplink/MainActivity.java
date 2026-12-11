@@ -125,7 +125,7 @@ public class MainActivity extends AppCompatActivity {
                 runShizukuReadTest();
             } else {
                 Shizuku.requestPermission(SHIZUKU_REQUEST_CODE);
-                testResult.setText("Berechtigungsdialog für Mobile Uplink wurde in Shizuku angefordert.");
+                testResult.setText("Berechtigungsdialog für RPI Uplink Switcher wurde in Shizuku angefordert.");
             }
         } catch (Throwable error) {
             testResult.setText("Shizuku-Test fehlgeschlagen: " + error.getClass().getSimpleName());

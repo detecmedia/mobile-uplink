@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" role="img" aria-labelledby="title desc">
-  <title id="title">Mobile Uplink beginner network</title>
+  <title id="title">RPI Uplink Switcher beginner network</title>
   <desc id="desc">Three internet uplinks reach the Raspberry Pi: USB tethering, phone Wi-Fi hotspot, and Speedport DSL through a VLAN-aware switch. The Raspberry Pi is the only gateway for LAN clients.</desc>
   <defs>
     <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
@@ -14,7 +14,7 @@
   <text x="80" y="180" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#64748b">INTERNET UPLINKS</text>
   <text x="460" y="180" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#64748b">DISTRIBUTION</text>
   <text x="940" y="180" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#64748b">YOUR INTERNAL NETWORK</text>
-  <text x="70" y="72" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#0f172a">Mobile Uplink – Beginner Network</text>
+  <text x="70" y="72" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#0f172a">RPI Uplink Switcher – Beginner Network</text>
   <text x="72" y="112" font-family="Arial,sans-serif" font-size="23" fill="#475569">Three internet paths · one Raspberry Pi gateway for the LAN</text>
 
   <!-- WAN sources -->

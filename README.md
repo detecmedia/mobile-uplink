@@ -1,4 +1,4 @@
-# Mobile Uplink
+# RPI Uplink Switcher
 
 **Documentation:** [Deutsch / German](README.de.md)
 
@@ -8,11 +8,11 @@
 
 Raspberry Pi internet failover using USB tethering or a mobile Wi-Fi hotspot, with an Android companion app and web-based connection monitoring.
 
-![Mobile Uplink beginner topology](docs/assets/beginner-topology.en.svg)
+![RPI Uplink Switcher beginner topology](docs/assets/beginner-topology.en.svg)
 
 Detailed project overview: [architecture diagram](docs/assets/social-preview.svg)
 
-Mobile Uplink is for homes, small labs, and remote Raspberry Pi installations
+RPI Uplink Switcher is for homes, small labs, and remote Raspberry Pi installations
 with a poor or unreliable internet connection. When the normal line is not
 good enough, USB tethering or a phone Wi-Fi hotspot can be enabled manually as
 an alternative uplink. The Raspberry Pi remains the only known gateway inside

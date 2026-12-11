@@ -3,7 +3,7 @@
     android:layout_width="match_parent" android:layout_height="match_parent">
     <LinearLayout android:orientation="vertical" android:padding="24dp"
         android:layout_width="match_parent" android:layout_height="wrap_content">
-        <TextView android:text="Mobile Uplink" android:textSize="28sp" android:textStyle="bold"
+        <TextView android:text="RPI Uplink Switcher" android:textSize="28sp" android:textStyle="bold"
             android:layout_width="wrap_content" android:layout_height="wrap_content" />
         <TextView android:id="@+id/status" android:text="Status wird geprüft …" android:textSize="18sp"
             android:layout_marginTop="24dp" android:layout_width="match_parent" android:layout_height="wrap_content" />

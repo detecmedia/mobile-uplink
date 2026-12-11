@@ -5,7 +5,7 @@
 This guide is intentionally written for people who are comfortable following
 careful steps but do not work with Linux networking every day.
 
-![Mobile Uplink topology](assets/network-topology.svg)
+![RPI Uplink Switcher topology](assets/network-topology.svg)
 
 ## What this project does
 

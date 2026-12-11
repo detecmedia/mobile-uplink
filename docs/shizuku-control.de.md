@@ -9,7 +9,7 @@ Tethering frei zu schalten. `WifiManager.setWifiEnabled()` ist für Apps ab
 Android 10 eingeschränkt. Tethering läuft über `TetheringManager` und benötigt
 privilegierte Tethering-Rechte.
 
-Mobile Uplink verwendet Shizuku deshalb als optionales Steuerungs-Backend. Ohne
+RPI Uplink Switcher verwendet Shizuku deshalb als optionales Steuerungs-Backend. Ohne
 Shizuku zeigt die App weiterhin Statuswerte an und kann Android-Einstellungen
 öffnen.
 
@@ -27,8 +27,8 @@ gestartet werden.
 
 1. Shizuku installieren.
 2. Über Wireless-Debugging oder vertrauenswürdiges USB-ADB starten.
-3. Mobile Uplink öffnen und **Shizuku verbinden / Berechtigung prüfen** wählen.
-4. Mobile Uplink im Shizuku-Dialog erlauben.
+3. RPI Uplink Switcher öffnen und **Shizuku verbinden / Berechtigung prüfen** wählen.
+4. RPI Uplink Switcher im Shizuku-Dialog erlauben.
 5. **Status testen** wählen, bevor Steuerbefehle versucht werden.
 
 ## Steuerungs-Backends
@@ -66,6 +66,6 @@ erst der danach gelesene USB-Zustand als Erfolg, nicht nur der Exit-Code.
 ## Fehlersuche
 
 - Kein Shizuku-Binder: Shizuku nach dem Neustart erneut starten.
-- Berechtigung fehlt: Mobile Uplink in Shizuku erlauben und den Statustest wiederholen.
+- Berechtigung fehlt: RPI Uplink Switcher in Shizuku erlauben und den Statustest wiederholen.
 - Lesetest funktioniert, Steuerung nicht: Android-Einstellungen oder eine
   Device-Owner/System-App-Installation verwenden.

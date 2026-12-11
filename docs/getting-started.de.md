@@ -5,7 +5,7 @@
 Diese Anleitung richtet sich an Nutzer, die sorgfältig Schritt für Schritt
 arbeiten können, aber nicht täglich Linux-Netzwerke administrieren.
 
-![Topologie Mobile Uplink](assets/network-topology.svg)
+![Topologie RPI Uplink Switcher](assets/network-topology.svg)
 
 ## Was das Projekt macht
 

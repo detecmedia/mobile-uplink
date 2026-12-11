@@ -1,4 +1,4 @@
-# Mobile Uplink
+# RPI Uplink Switcher
 
 **Entwicklungsworkflow:** [Deutsch](docs/development-workflow.de.md) · [English](docs/development-workflow.md)
 
@@ -10,7 +10,7 @@ Raspberry-Pi-Internet-Fallback über USB-Tethering oder den WLAN-Hotspot eines M
 
 Zusätzlich: [kompakte Architektur-Grafik](docs/assets/social-preview.svg)
 
-Mobile Uplink richtet sich an Heimnetze, kleine Labore und entfernte
+RPI Uplink Switcher richtet sich an Heimnetze, kleine Labore und entfernte
 Raspberry-Pi-Installationen mit einer schlechten oder unzuverlässigen
 Internetleitung. Wenn die normale Leitung nicht ausreicht, wird am Handy
 manuell USB-Tethering oder ein WLAN-Hotspot als alternative Internetverbindung

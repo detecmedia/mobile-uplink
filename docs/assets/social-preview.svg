@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
-  <title id="title">Mobile Uplink architecture</title>
+  <title id="title">RPI Uplink Switcher architecture</title>
   <desc id="desc">A Raspberry Pi selects USB tethering, phone Wi-Fi hotspot, or Speedport VLAN as an internet uplink.</desc>
   <rect width="1280" height="640" rx="28" fill="#111827"/>
-  <text x="72" y="105" fill="#67e8f9" font-family="Arial,sans-serif" font-size="58" font-weight="700">Mobile Uplink</text>
+  <text x="72" y="105" fill="#67e8f9" font-family="Arial,sans-serif" font-size="58" font-weight="700">RPI Uplink Switcher</text>
   <text x="76" y="155" fill="#d1d5db" font-family="Arial,sans-serif" font-size="25">Raspberry Pi internet failover with Android</text>
   <g font-family="Arial,sans-serif" text-anchor="middle">
     <rect x="80" y="245" width="270" height="150" rx="20" fill="#1d4ed8"/><text x="215" y="305" fill="white" font-size="30" font-weight="700">USB tethering</text><text x="215" y="345" fill="#dbeafe" font-size="23">usb0 · priority 1</text>

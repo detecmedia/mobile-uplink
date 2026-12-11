@@ -27,9 +27,9 @@ public class StatusService extends Service {
     @Override public void onCreate() {
         super.onCreate();
         NotificationManager nm = getSystemService(NotificationManager.class);
-        nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Mobile Uplink", NotificationManager.IMPORTANCE_LOW));
+        nm.createNotificationChannel(new NotificationChannel(CHANNEL, "RPI Uplink Switcher", NotificationManager.IMPORTANCE_LOW));
         Notification n = new Notification.Builder(this, CHANNEL)
-                .setContentTitle("Mobile Uplink")
+                .setContentTitle("RPI Uplink Switcher")
                 .setContentText("Netzwerkstatus wird überwacht")
                 .setSmallIcon(android.R.drawable.ic_menu_info_details)
                 .setOngoing(true).build();
