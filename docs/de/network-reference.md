@@ -18,3 +18,12 @@ Der Benutzer aktiviert USB-Tethering oder den Handy-Hotspot manuell. Der Raspber
 
 Die Live-Referenz kann davon abweichen. Öffentliche Vorlagen enthalten keine privaten IP-Adressen, WLAN-Schlüssel oder Gerätekennungen.
 
+## Stabiler interner DNS
+
+Pi-hole ist ein interner Dienst im LAN/VLAN 20. Seine Adresse bleibt fest,
+auch wenn sich der WAN-Uplink ändert. Uplinks, DHCP-Client und Docker müssen
+dieselbe feste Pi-hole-Adresse verwenden. Ein vom Handy gelieferter DNS-Server
+darf nicht zum globalen Resolver werden: Sonst kann ein alter USB-DNS beim
+Rückwechsel zu DSL erhalten bleiben und lokale Dienste wie MQTT scheinbar
+unterbrechen.
+

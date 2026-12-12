@@ -1,0 +1,4 @@
+# Public template for /etc/dhcp/dhclient.conf
+# Keep DNS on the internal Pi-hole when WAN interfaces change.
+
+supersede domain-name-servers ${INTERNAL_DNS};
