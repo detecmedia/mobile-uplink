@@ -26,6 +26,23 @@ For Docker, install [`daemon.json.example`](daemon.json.example) as
 window. The Pi-hole container itself must use its own fixed address as its
 container DNS to avoid a resolver loop.
 
+If Pi-hole provides DHCP/DNS on VLAN 20, declare that network in Compose as
+well; do not attach it only with a one-time `docker network connect` command.
+Otherwise a later container recreation can remove the VLAN-20 interface and
+clients may receive a lease from an unintended DHCP server.
+
+```yaml
+services:
+  pihole:
+    networks:
+      pihole_vlan20:
+        ipv4_address: ${INTERNAL_DNS}
+
+networks:
+  pihole_vlan20:
+    external: true
+```
+
 ## Private values
 
 Replace all placeholders before installation:
