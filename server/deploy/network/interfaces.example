@@ -14,4 +14,6 @@ iface eth0 inet static
 allow-hotplug usb0
 iface usb0 inet dhcp
     metric 50
+    # Keep DNS on the internal Pi-hole; ignore phone-provided DNS.
+    # See dhclient.conf.example for the DHCP-wide override.
 

@@ -12,6 +12,20 @@ These files are public installation templates for a Raspberry Pi with one primar
 
 The live reference system currently uses legacy ifupdown for the base Ethernet and USB interface, while NetworkManager stores the VLAN and Wi-Fi connection profiles. The public project keeps these concerns explicit and must not publish credentials.
 
+## Stable internal DNS
+
+The Pi-hole DNS server belongs to the internal LAN/VLAN 20 and must not follow
+the changing WAN. Configure every uplink and Docker to use the fixed internal
+DNS address `${INTERNAL_DNS}` (the live example uses `192.168.2.11`). The DHCP
+client template in [`dhclient.conf.example`](dhclient.conf.example) overrides
+DNS servers advertised by a phone or router, so an old USB-tethering DNS cannot
+remain active after switching back to DSL.
+
+For Docker, install [`daemon.json.example`](daemon.json.example) as
+`/etc/docker/daemon.json` and restart Docker during a planned maintenance
+window. The Pi-hole container itself must use its own fixed address as its
+container DNS to avoid a resolver loop.
+
 ## Private values
 
 Replace all placeholders before installation:

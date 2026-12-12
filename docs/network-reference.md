@@ -24,3 +24,11 @@ The original live installation was observed with the following behavior:
 
 This difference is intentional in the repository: the live setup is preserved as a reference, while the public templates describe the desired generic failover behavior. No private addresses or credentials are included here.
 
+## Stable internal DNS
+
+Pi-hole is an internal service on LAN/VLAN 20. Its address must remain fixed
+while the WAN changes. Configure the uplinks, DHCP client and Docker to use the
+same internal Pi-hole address. Do not accept a phone-provided DNS server as the
+global resolver: an old USB-tethering DNS can otherwise survive a return to DSL
+and make local services such as MQTT appear intermittent.
+
