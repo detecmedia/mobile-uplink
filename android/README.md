@@ -19,11 +19,6 @@ The app does not switch any network function by itself. Android notification per
 The app shows the phone uplink and, below it, the actual WAN path reported by
 the server. The appearance follows the Android light or dark theme.
 
-![Status screen in dark mode](docs/assets/status-screen-dark.png)
-
-The German strings are used only when Android is set to German; all other
-device languages use the English default:
-
 ![Status screen in English](docs/assets/status-screen-en.png)
 
 German documentation: [README.de.md](README.de.md)

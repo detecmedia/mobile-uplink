@@ -17,12 +17,7 @@ Die App schaltet keine Netzwerkfunktion selbstständig ein oder aus. Dafür müs
 Die App zeigt den Handy-Uplink und darunter den tatsächlich vom Server gemeldeten
 WAN-Weg. Die Darstellung folgt automatisch dem hellen oder dunklen Android-Theme.
 
-![Statusansicht im Dark Mode](docs/assets/status-screen-dark.png)
-
-Die englische Oberfläche erscheint automatisch, wenn die Android-Sprache nicht
-Deutsch ist:
-
-![Status screen in English](docs/assets/status-screen-en.png)
+![Deutsche Statusansicht](docs/assets/status-screen-de.png)
 
 Englische Dokumentation: [README.md](README.md)
 
