@@ -1,0 +1,33 @@
+<resources>
+    <string name="phone_status">Handystatus · server.lan</string>
+    <string name="system">SYSTEM</string>
+    <string name="connection_status">VERBINDUNGSSTATUS</string>
+    <string name="checking">Wird geprüft …</string>
+    <string name="online_uplink">● Online · Uplink gerade erkannt</string>
+    <string name="offline">● Offline oder noch nicht verbunden</string>
+    <string name="server_wan_checking">Server-WAN: wird geprüft …</string>
+    <string name="server_wan_unknown">Server-WAN: noch nicht gelesen</string>
+    <string name="server_unreachable">Server-WAN: nicht erreichbar · noch kein Status erhalten</string>
+    <string name="server_last_status">Server-WAN: nicht erreichbar · letzter Status %1$s</string>
+    <string name="usb_tethering">USB-Tethering</string>
+    <string name="wifi_hotspot">WLAN-Hotspot</string>
+    <string name="normal_wifi">Normales WLAN</string>
+    <string name="on">AN</string><string name="off">AUS</string>
+    <string name="usb_detail">rndis / usb0 am Server</string>
+    <string name="hotspot_detail">Handy stellt WLAN bereit</string>
+    <string name="wifi_detail">WLAN-Funk des Handys</string>
+    <string name="battery">Akku</string>
+    <string name="charging">wird geladen · %1$d %%</string>
+    <string name="server_status">Serverstatus</string>
+    <string name="status_transferred">Statusdaten werden übertragen · OK</string>
+    <string name="read_only_note">Die App liest den Zustand aus und schaltet keine Netzwerkfunktion selbstständig um.</string>
+    <string name="last_phone_read">Handystatus zuletzt gelesen: %1$s</string>
+    <string name="last_server_read">Serverstatus zuletzt gelesen: %1$s</string>
+    <string name="server_speedport">Speedport / DSL</string>
+    <string name="server_usb">Handy / USB</string>
+    <string name="server_hotspot">Handy-Hotspot / WLAN</string>
+    <string name="event_log">Letzte Ereignisse</string>
+    <string name="no_events">Noch keine Änderungen aufgezeichnet.</string>
+    <string name="notification_channel">RPI Uplink Switcher</string>
+    <string name="notification_text">Netzwerkstatus wird überwacht</string>
+</resources>

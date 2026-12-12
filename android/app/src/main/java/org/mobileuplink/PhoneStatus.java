@@ -5,10 +5,8 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.wifi.WifiManager;
-import android.content.pm.PackageManager;
 import android.os.BatteryManager;
 import android.os.Build;
-import rikka.shizuku.Shizuku;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.lang.reflect.Method;
@@ -56,7 +54,7 @@ public final class PhoneStatus {
                 hotspot = (Boolean) method.invoke(wifi);
             } catch (Throwable ignored) { }
         }
-        boolean usbTethering = usb || isUsbTetheringConfigured() || isRndisSystemPropertyActive();
+        boolean usbTethering = usb || isRndisSystemPropertyActive();
         BatteryManager battery = (BatteryManager) context.getSystemService(Context.BATTERY_SERVICE);
         int batteryPercent = -1;
         if (battery != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -67,23 +65,7 @@ public final class PhoneStatus {
                 usbTethering, batteryPercent, charging);
     }
 
-    private static boolean isUsbTetheringConfigured() {
-        try {
-            if (!Shizuku.pingBinder() || Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) return false;
-            Method method = Shizuku.class.getDeclaredMethod("newProcess", String[].class, String[].class, String.class);
-            method.setAccessible(true);
-            Process process = (Process) method.invoke(null,
-                    new Object[]{new String[]{"sh", "-c", "svc usb getFunctions"}, null, null});
-            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-            String functions = reader.readLine();
-            process.waitFor();
-            return functions != null && functions.toLowerCase().contains("rndis");
-        } catch (Throwable ignored) {
-            return false;
-        }
-    }
-
-    /** Read-only fallback: Samsung exposes the current USB function here even when Shizuku is stopped. */
+    /** Read-only Android system property for the current USB function. */
     private static boolean isRndisSystemPropertyActive() {
         try {
             Process process = Runtime.getRuntime().exec(new String[]{"getprop", "sys.usb.config"});

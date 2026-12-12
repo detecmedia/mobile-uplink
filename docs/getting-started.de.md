@@ -77,8 +77,8 @@ Der Server fragt diesen Endpunkt nur ab, wenn die Handy-Verbindung erreichbar
 ist. Die App muss den Status nicht dauerhaft hochladen. Vor einer Öffnung über
 das LAN hinaus muss der Endpunkt geschützt werden.
 
-Für die optionale Handy-Steuerung zuerst [Android-Steuerung mit Shizuku](shizuku-control.de.md)
-lesen, bevor experimentelle Befehle aktiviert werden.
+Die Android-App arbeitet derzeit bewusst als reine Statusanzeige. Sie schaltet
+WLAN, Hotspot oder USB-Tethering nicht selbstständig.
 
 ## Wenn es nicht funktioniert
 
