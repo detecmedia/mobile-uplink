@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">RPI Uplink Switcher</string>
+    <string name="phone_status">Phone status · server.lan</string>
+    <string name="system">SYSTEM</string>
+    <string name="connection_status">CONNECTION STATUS</string>
+    <string name="checking">Checking …</string>
+    <string name="online_uplink">● Online · uplink detected</string>
+    <string name="offline">● Offline or not connected</string>
+    <string name="server_wan_checking">Server WAN: checking …</string>
+    <string name="server_wan_unknown">Server WAN: not read yet</string>
+    <string name="server_unreachable">Server WAN: unreachable · no status received yet</string>
+    <string name="server_last_status">Server WAN: unreachable · last status %1$s</string>
+    <string name="usb_tethering">USB tethering</string>
+    <string name="wifi_hotspot">Wi-Fi hotspot</string>
+    <string name="normal_wifi">Normal Wi-Fi</string>
+    <string name="on">ON</string><string name="off">OFF</string>
+    <string name="usb_detail">rndis / usb0 at server</string>
+    <string name="hotspot_detail">Phone provides Wi-Fi</string>
+    <string name="wifi_detail">Phone Wi-Fi radio</string>
+    <string name="battery">Battery</string>
+    <string name="charging">charging · %1$d %%</string>
+    <string name="server_status">Server status</string>
+    <string name="status_transferred">Status data transferred · OK</string>
+    <string name="read_only_note">The app reads the state and does not switch network functions automatically.</string>
+    <string name="last_phone_read">Phone status last read: %1$s</string>
+    <string name="last_server_read">Server status last read: %1$s</string>
+    <string name="server_speedport">Speedport / DSL</string>
+    <string name="server_usb">Phone / USB</string>
+    <string name="server_hotspot">Phone hotspot / Wi-Fi</string>
+    <string name="event_log">Recent events</string>
+    <string name="no_events">No changes recorded yet.</string>
+    <string name="notification_channel">RPI Uplink Switcher</string>
+    <string name="notification_text">Network status is being monitored</string>
+</resources>

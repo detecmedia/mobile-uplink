@@ -77,8 +77,8 @@ The server polls this endpoint only when the phone link is reachable. The app
 does not need to upload status continuously. Treat the endpoint as local
 network traffic and protect it before exposing it beyond the LAN.
 
-For optional phone control, read [Android control with Shizuku](shizuku-control.md)
-before enabling experimental commands.
+The Android app currently works as a read-only status display. It does not
+switch Wi-Fi, hotspot or USB tethering by itself.
 
 ## If it does not work
 

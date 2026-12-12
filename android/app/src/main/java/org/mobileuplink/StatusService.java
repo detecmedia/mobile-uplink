@@ -14,71 +14,24 @@ import java.io.OutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
-import android.content.pm.PackageManager;
-import rikka.shizuku.Shizuku;
-import java.lang.reflect.Method;
 
 public class StatusService extends Service {
     private static final String CHANNEL = "mobile-uplink-status";
-    private Thread worker;
     private ServerSocket statusSocket;
     private Thread httpWorker;
 
     @Override public void onCreate() {
         super.onCreate();
         NotificationManager nm = getSystemService(NotificationManager.class);
-        nm.createNotificationChannel(new NotificationChannel(CHANNEL, "RPI Uplink Switcher", NotificationManager.IMPORTANCE_LOW));
+        nm.createNotificationChannel(new NotificationChannel(CHANNEL, getString(R.string.notification_channel), NotificationManager.IMPORTANCE_LOW));
         Notification n = new Notification.Builder(this, CHANNEL)
-                .setContentTitle("RPI Uplink Switcher")
-                .setContentText("Netzwerkstatus wird überwacht")
+                .setContentTitle(getString(R.string.app_name))
+                .setContentText(getString(R.string.notification_text))
                 .setSmallIcon(android.R.drawable.ic_menu_info_details)
                 .setOngoing(true).build();
         startForeground(1001, n);
-        worker = new Thread(this::monitorUplink, "mobile-uplink-monitor");
-        worker.start();
         httpWorker = new Thread(this::serveStatus, "mobile-uplink-http");
         httpWorker.start();
-    }
-
-    private void monitorUplink() {
-        while (!Thread.currentThread().isInterrupted()) {
-            try {
-                PhoneStatus current = PhoneStatus.read(this);
-                if ((current.usbTethering || current.hotspotEnabled || isUsbTetheringConfigured()) && current.wifiEnabled) {
-                    disableWifiWithShizuku();
-                }
-                Thread.sleep(5000);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            } catch (Throwable ignored) { }
-        }
-    }
-
-    private void disableWifiWithShizuku() {
-        try {
-            if (!Shizuku.pingBinder() || Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) return;
-            Method method = Shizuku.class.getDeclaredMethod("newProcess", String[].class, String[].class, String.class);
-            method.setAccessible(true);
-            Process process = (Process) method.invoke(null,
-                    new Object[]{new String[]{"sh", "-c", "cmd wifi set-wifi-enabled disabled"}, null, null});
-            process.waitFor();
-        } catch (Throwable ignored) { }
-    }
-
-    private boolean isUsbTetheringConfigured() {
-        try {
-            if (!Shizuku.pingBinder() || Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) return false;
-            Method method = Shizuku.class.getDeclaredMethod("newProcess", String[].class, String[].class, String.class);
-            method.setAccessible(true);
-            Process process = (Process) method.invoke(null,
-                    new Object[]{new String[]{"sh", "-c", "svc usb getFunctions"}, null, null});
-            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-            String functions = reader.readLine();
-            process.waitFor();
-            return functions != null && functions.toLowerCase().contains("rndis");
-        } catch (Throwable ignored) {
-            return false;
-        }
     }
 
     @Override public int onStartCommand(Intent intent, int flags, int id) { return START_STICKY; }
@@ -106,6 +59,6 @@ public class StatusService extends Service {
         } catch (IOException ignored) { }
     }
 
-    @Override public void onDestroy() { if (worker != null) worker.interrupt(); if (httpWorker != null) httpWorker.interrupt(); if (statusSocket != null) try { statusSocket.close(); } catch (IOException ignored) { } super.onDestroy(); }
+    @Override public void onDestroy() { if (httpWorker != null) httpWorker.interrupt(); if (statusSocket != null) try { statusSocket.close(); } catch (IOException ignored) { } super.onDestroy(); }
     @Nullable @Override public IBinder onBind(Intent intent) { return null; }
 }

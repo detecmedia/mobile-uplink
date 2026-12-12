@@ -1,199 +1,78 @@
 package org.mobileuplink;
 
-import android.Manifest;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.TextView;
-import android.widget.Button;
-import android.os.SystemClock;
-import android.net.wifi.WifiManager;
-import android.content.Context;
-import android.content.pm.PackageManager;
-import rikka.shizuku.Shizuku;
+import androidx.appcompat.app.AppCompatActivity;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
-import java.lang.reflect.Method;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.text.SimpleDateFormat;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.LinkedList;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import androidx.appcompat.app.AppCompatActivity;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class MainActivity extends AppCompatActivity {
-    private static final int SHIZUKU_REQUEST_CODE = 42;
-    private TextView status;
-    private TextView warning;
-    private TextView testResult;
-    private IControlService controlService;
+    private TextView status, statusDetail, online, usb, hotspot, wifi, battery, server, warning, testResult, lastUpdate, eventLog;
+    private final ExecutorService serverExecutor = Executors.newSingleThreadExecutor();
+    private final Handler refreshHandler = new Handler(Looper.getMainLooper());
+    private final Runnable refreshLoop = this::runRefreshLoop;
+    private final LinkedList<String> events = new LinkedList<>();
+    private String lastUplink, lastRoute, lastServerSuccess;
 
     @Override public void onCreate(Bundle state) {
-        super.onCreate(state);
-        setContentView(R.layout.activity_main);
-        status = findViewById(R.id.status);
-        warning = findViewById(R.id.warning);
-        testResult = findViewById(R.id.testResult);
-        Button testButton = findViewById(R.id.testButton);
-        testButton.setOnClickListener(v -> runStatusTest());
-        findViewById(R.id.shizukuButton).setOnClickListener(v -> checkShizuku());
-        findViewById(R.id.wifiOnButton).setOnClickListener(v -> setWifi(true));
-        findViewById(R.id.wifiOffButton).setOnClickListener(v -> setWifi(false));
-        findViewById(R.id.usbOnButton).setOnClickListener(v -> runShizukuCommand("svc usb setFunctions rndis,adb", "USB-Tethering einschalten"));
-        findViewById(R.id.usbOffButton).setOnClickListener(v -> runShizukuCommand("svc usb setFunctions mtp,adb", "USB-Tethering ausschalten"));
-        findViewById(R.id.hotspotOnButton).setOnClickListener(v -> reportUnavailable("Hotspot einschalten"));
-        findViewById(R.id.hotspotOffButton).setOnClickListener(v -> reportUnavailable("Hotspot ausschalten"));
-        if (android.os.Build.VERSION.SDK_INT >= 33)
-            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 7);
-        Shizuku.addBinderReceivedListenerSticky(this::autoCheckShizuku);
-        Shizuku.addRequestPermissionResultListener(this::onShizukuPermissionResult);
-        findViewById(R.id.hotspotOnButton).setOnClickListener(v -> controlWifiTethering(true));
-        findViewById(R.id.hotspotOffButton).setOnClickListener(v -> controlWifiTethering(false));
-        startForegroundService(new Intent(this, StatusService.class));
-        refresh();
+        super.onCreate(state); setContentView(R.layout.activity_main);
+        status = findViewById(R.id.status); statusDetail = findViewById(R.id.statusDetail); online = findViewById(R.id.online);
+        usb = findViewById(R.id.usb); hotspot = findViewById(R.id.hotspot); wifi = findViewById(R.id.wifi);
+        battery = findViewById(R.id.battery); server = findViewById(R.id.server); warning = findViewById(R.id.warning);
+        testResult = findViewById(R.id.testResult); lastUpdate = findViewById(R.id.lastUpdate); eventLog = findViewById(R.id.eventLog);
+        loadEvents(); startForegroundService(new Intent(this, StatusService.class)); refresh(); refreshHandler.postDelayed(refreshLoop, 10000);
     }
 
     @Override protected void onResume() { super.onResume(); refresh(); }
+    @Override protected void onDestroy() { refreshHandler.removeCallbacks(refreshLoop); serverExecutor.shutdownNow(); super.onDestroy(); }
 
-    @Override protected void onDestroy() {
-        Shizuku.removeBinderReceivedListener(this::autoCheckShizuku);
-        Shizuku.removeRequestPermissionResultListener(this::onShizukuPermissionResult);
-        super.onDestroy();
-    }
+    private void runRefreshLoop() { refresh(); refreshHandler.postDelayed(refreshLoop, 10000); }
+    private String now() { return new SimpleDateFormat("HH:mm:ss", Locale.GERMANY).format(new Date()); }
 
     private void refresh() {
         PhoneStatus s = PhoneStatus.read(this);
-        status.setText(s.display());
-        warning.setText(s.usbTransport && s.wifiEnabled
-                ? "WARNUNG: USB-Tethering aktiv, WLAN ist ebenfalls eingeschaltet."
-                : "");
+        String uplink = s.usbTethering ? getString(R.string.usb_tethering) : (s.hotspotEnabled ? getString(R.string.wifi_hotspot) : (s.wifiTransport ? "Wi-Fi" : getString(R.string.offline)));
+        if (lastUplink != null && !lastUplink.equals(uplink)) addEvent(uplink + " · " + now());
+        lastUplink = uplink; status.setText(uplink);
+        if (statusDetail.getText().length() == 0) statusDetail.setText(R.string.server_wan_unknown);
+        online.setText((s.usbTethering || s.hotspotEnabled || s.wifiTransport) ? R.string.online_uplink : R.string.offline);
+        lastUpdate.setText(getString(R.string.last_phone_read, now()));
+        usb.setText(getString(R.string.usb_tethering) + "\n" + (s.usbTethering ? getString(R.string.on) : getString(R.string.off)) + " · " + getString(R.string.usb_detail));
+        hotspot.setText(getString(R.string.wifi_hotspot) + "\n" + (s.hotspotEnabled ? getString(R.string.on) : getString(R.string.off)) + " · " + getString(R.string.hotspot_detail));
+        wifi.setText(getString(R.string.normal_wifi) + "\n" + (s.wifiEnabled ? getString(R.string.on) : getString(R.string.off)) + " · " + getString(R.string.wifi_detail));
+        battery.setText(getString(R.string.battery) + "\n" + (s.charging ? getString(R.string.charging, s.batteryPercent) : s.batteryPercent + " %"));
+        server.setText(getString(R.string.server_status) + "\n" + getString(R.string.status_transferred)); warning.setText(R.string.read_only_note); testResult.setText("");
+        serverExecutor.execute(this::readServerWan);
     }
 
-    private void runStatusTest() {
-        long started = SystemClock.elapsedRealtime();
-        PhoneStatus current = PhoneStatus.read(this);
-        refresh();
-        long elapsed = SystemClock.elapsedRealtime() - started;
-        testResult.setText("Test erfolgreich · Status lokal gelesen · " + elapsed + " ms\n" + current.toJson());
+    private void readServerWan() {
+        String[] candidates = {"http://10.180.223.78/?format=json", "http://10.14.160.132/?format=json", "http://192.168.2.6/?format=json", "http://server.lan/?format=json"};
+        for (String candidate : candidates) try {
+            HttpURLConnection c = (HttpURLConnection) new URL(candidate).openConnection(); c.setConnectTimeout(1500); c.setReadTimeout(12000); c.setRequestMethod("GET"); c.setRequestProperty("Host", "server.lan");
+            if (c.getResponseCode() != 200) continue; BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream())); StringBuilder body = new StringBuilder(); String line; while ((line = r.readLine()) != null) body.append(line);
+            Matcher m = Pattern.compile("\\\"route_info\\\"\\s*:\\s*\\{[^}]*\\\"iface\\\"\\s*:\\s*\\\"([^\\\"]+)\\\"").matcher(body);
+            if (!m.find()) continue; String route = m.group(1); String label = "eth0.10".equals(route) ? getString(R.string.server_speedport) : ("usb0".equals(route) ? getString(R.string.server_usb) : ("wlan0".equals(route) ? getString(R.string.server_hotspot) : route));
+            if (lastRoute != null && !lastRoute.equals(route)) addEvent("Server-WAN: " + route + " · " + now()); lastRoute = route; lastServerSuccess = now();
+            runOnUiThread(() -> { statusDetail.setText("Server-WAN: " + route + " · " + label); lastUpdate.setText(getString(R.string.last_server_read, lastServerSuccess)); }); return;
+        } catch (Throwable ignored) { }
+        runOnUiThread(() -> statusDetail.setText(lastServerSuccess == null ? getString(R.string.server_unreachable) : getString(R.string.server_last_status, lastServerSuccess)));
     }
 
-    private void setWifi(boolean enabled) {
-        try {
-            if (Shizuku.pingBinder() && Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
-                runShizukuCommand("cmd wifi set-wifi-enabled " + (enabled ? "enabled" : "disabled"), "WLAN " + (enabled ? "an" : "aus"));
-                return;
-            }
-            WifiManager wifi = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
-            boolean accepted = wifi != null && wifi.setWifiEnabled(enabled);
-            testResult.setText(accepted ? "WLAN-Befehl angenommen: " + (enabled ? "AN" : "AUS") : "WLAN-Befehl abgelehnt");
-            refresh();
-        } catch (SecurityException e) {
-            testResult.setText("WLAN-Steuerung von Android blockiert (keine Systemberechtigung)");
-        }
-    }
-
-    private void runShizukuCommand(String command, String label) {
-        testResult.setText(label + " über Shizuku läuft …");
-        Executors.newSingleThreadExecutor().execute(() -> {
-            String result;
-            try {
-                Method method = Shizuku.class.getDeclaredMethod("newProcess", String[].class, String[].class, String.class);
-                method.setAccessible(true);
-                Object process = method.invoke(null, new Object[]{new String[]{"sh", "-c", command + "; settings get global wifi_on"}, null, null});
-                BufferedReader reader = new BufferedReader(new InputStreamReader(((Process) process).getInputStream()));
-                StringBuilder output = new StringBuilder();
-                String line;
-                while ((line = reader.readLine()) != null) output.append(line).append('\n');
-                int exit = ((Process) process).waitFor();
-                result = label + " über Shizuku beendet (Exit " + exit + "):\n" + output;
-            } catch (Throwable error) {
-                result = label + " über Shizuku fehlgeschlagen: " + error.getClass().getSimpleName() + " · " + error.getMessage();
-            }
-            String finalResult = result;
-            runOnUiThread(() -> { testResult.setText(finalResult); refresh(); });
-        });
-    }
-
-    private void reportUnavailable(String command) {
-        testResult.setText(command + ": Android erlaubt diese Steuerung für normale Apps nicht. Test bleibt folgenlos.");
-    }
-
-    private void checkShizuku() {
-        try {
-            if (!Shizuku.pingBinder()) {
-                testResult.setText("Shizuku ist nicht erreichbar. Bitte Shizuku starten.");
-            } else if (Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
-                runShizukuReadTest();
-            } else {
-                Shizuku.requestPermission(SHIZUKU_REQUEST_CODE);
-                testResult.setText("Berechtigungsdialog für RPI Uplink Switcher wurde in Shizuku angefordert.");
-            }
-        } catch (Throwable error) {
-            testResult.setText("Shizuku-Test fehlgeschlagen: " + error.getClass().getSimpleName());
-        }
-    }
-
-    private void autoCheckShizuku() { runOnUiThread(this::checkShizuku); }
-
-    private void onShizukuPermissionResult(int requestCode, int grantResult) {
-        if (requestCode != SHIZUKU_REQUEST_CODE) return;
-        runOnUiThread(() -> {
-            if (grantResult == PackageManager.PERMISSION_GRANTED) runShizukuReadTest();
-            else testResult.setText("Shizuku-Berechtigung wurde nicht erteilt.");
-        });
-    }
-
-    private void runShizukuReadTest() {
-        testResult.setText("Shizuku autorisiert (UID " + Shizuku.getUid() + "). Lesetest läuft …");
-        Executors.newSingleThreadExecutor().execute(() -> {
-            String result;
-            try {
-                Method method = Shizuku.class.getDeclaredMethod("newProcess", String[].class, String[].class, String.class);
-                method.setAccessible(true);
-                Object process = method.invoke(null, new Object[]{new String[]{"sh", "-c", "settings get global wifi_on; svc usb getFunctions; cmd wifi status | head -5"}, null, null});
-                BufferedReader reader = new BufferedReader(new InputStreamReader(((Process) process).getInputStream()));
-                StringBuilder output = new StringBuilder();
-                String line;
-                while ((line = reader.readLine()) != null) output.append(line).append('\n');
-                ((Process) process).waitFor();
-                result = "Shizuku-Lesetest erfolgreich:\n" + output;
-            } catch (Throwable error) {
-                result = "Shizuku-Lesetest fehlgeschlagen: " + error.getClass().getSimpleName() + " · " + error.getMessage();
-            }
-            String finalResult = result;
-            runOnUiThread(() -> testResult.setText(finalResult));
-        });
-    }
-
-    private final ServiceConnection controlConnection = new ServiceConnection() {
-        @Override public void onServiceConnected(ComponentName name, IBinder binder) {
-            controlService = IControlService.Stub.asInterface(binder);
-        }
-        @Override public void onServiceDisconnected(ComponentName name) { controlService = null; }
-    };
-
-    private final Shizuku.UserServiceArgs controlArgs = new Shizuku.UserServiceArgs(
-            new ComponentName(BuildConfig.APPLICATION_ID, ControlUserService.class.getName()))
-            .daemon(false).processNameSuffix("control").debuggable(BuildConfig.DEBUG).version(BuildConfig.VERSION_CODE);
-
-    private void controlWifiTethering(boolean start) {
-        if (!Shizuku.pingBinder() || Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) {
-            testResult.setText("Hotspot-Steuerung benötigt eine aktive Shizuku-Berechtigung.");
-            return;
-        }
-        testResult.setText("Hotspot-Befehl wird über Shizuku ausgeführt …");
-        try {
-            Shizuku.bindUserService(controlArgs, controlConnection);
-            Executors.newSingleThreadExecutor().execute(() -> {
-                try {
-                    Thread.sleep(700);
-                    String result = controlService == null ? "User-Service nicht verbunden" : (start ? controlService.startWifiTethering() : controlService.stopWifiTethering());
-                    runOnUiThread(() -> testResult.setText("Hotspot " + (start ? "an" : "aus") + ": " + result));
-                } catch (Throwable error) {
-                    runOnUiThread(() -> testResult.setText("Hotspot-Steuerung fehlgeschlagen: " + error.getMessage()));
-                }
-            });
-        } catch (Throwable error) {
-            testResult.setText("User-Service konnte nicht gestartet werden: " + error.getMessage());
-        }
-    }
+    private void loadEvents() { String saved = getPreferences(MODE_PRIVATE).getString("events", ""); if (!saved.isEmpty()) events.addAll(Arrays.asList(saved.split("\\n"))); renderEvents(); }
+    private void addEvent(String event) { events.addFirst(event); while (events.size() > 8) events.removeLast(); getPreferences(MODE_PRIVATE).edit().putString("events", String.join("\\n", events)).apply(); runOnUiThread(this::renderEvents); }
+    private void renderEvents() { if (eventLog != null) eventLog.setText(events.isEmpty() ? getString(R.string.no_events) : String.join("\\n", events)); }
 }

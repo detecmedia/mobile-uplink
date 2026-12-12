@@ -1,33 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent">
-    <LinearLayout android:orientation="vertical" android:padding="24dp"
-        android:layout_width="match_parent" android:layout_height="wrap_content">
-        <TextView android:text="RPI Uplink Switcher" android:textSize="28sp" android:textStyle="bold"
-            android:layout_width="wrap_content" android:layout_height="wrap_content" />
-        <TextView android:id="@+id/status" android:text="Status wird geprüft …" android:textSize="18sp"
-            android:layout_marginTop="24dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
-        <TextView android:id="@+id/warning" android:textSize="16sp" android:textColor="#b00020"
-            android:layout_marginTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
-        <Button android:id="@+id/testButton" android:text="Status testen" android:layout_marginTop="24dp"
-            android:layout_width="match_parent" android:layout_height="wrap_content" />
-        <TextView android:id="@+id/testResult" android:textSize="14sp" android:textColor="#555555"
-            android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
-        <TextView android:text="Steuerung testen" android:textSize="20sp" android:textStyle="bold"
-            android:layout_marginTop="28dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-        <Button android:id="@+id/shizukuButton" android:text="Shizuku verbinden / Berechtigung prüfen"
-            android:layout_width="match_parent" android:layout_height="wrap_content" />
-        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
-            <Button android:id="@+id/wifiOnButton" android:text="WLAN-Funk an" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" />
-            <Button android:id="@+id/wifiOffButton" android:text="WLAN-Funk aus" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" />
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:padding="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content">
+                <TextView android:text="@string/app_name" android:textSize="22sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:text="@string/phone_status" android:textSize="12sp" android:textColor="?android:textColorSecondary" android:layout_marginTop="3dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <TextView android:text="@string/system" android:textSize="11sp" android:textStyle="bold" android:paddingHorizontal="12dp" android:paddingVertical="8dp" android:textColor="?attr/colorPrimary" android:background="@drawable/status_pill" android:layout_width="wrap_content" android:layout_height="wrap_content" />
         </LinearLayout>
-        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
-            <Button android:id="@+id/usbOnButton" android:text="USB-Tethering an" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" />
-            <Button android:id="@+id/usbOffButton" android:text="USB-Tethering aus" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" />
-        </LinearLayout>
-        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
-            <Button android:id="@+id/hotspotOnButton" android:text="WLAN-Hotspot an" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" />
-            <Button android:id="@+id/hotspotOffButton" android:text="WLAN-Hotspot aus" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" />
-        </LinearLayout>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" app:cardCornerRadius="20dp" app:strokeWidth="1dp" app:strokeColor="?attr/colorPrimary">
+            <LinearLayout android:orientation="vertical" android:padding="18dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:text="@string/connection_status" android:textSize="12sp" android:textStyle="bold" android:textColor="?attr/colorPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/status" android:text="@string/checking" android:textSize="25sp" android:textStyle="bold" android:layout_marginTop="7dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/statusDetail" android:textSize="13sp" android:layout_marginTop="4dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/online" android:textSize="12sp" android:textColor="#16a34a" android:layout_marginTop="13dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/lastUpdate" android:textSize="11sp" android:textColor="?android:textColorSecondary" android:layout_marginTop="5dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:cardCornerRadius="17dp">
+            <LinearLayout android:orientation="vertical" android:padding="14dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:id="@+id/usb" android:textSize="14sp" android:paddingVertical="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/hotspot" android:textSize="14sp" android:paddingVertical="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/wifi" android:textSize="14sp" android:paddingVertical="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:cardCornerRadius="17dp">
+            <LinearLayout android:orientation="vertical" android:padding="14dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:id="@+id/battery" android:textSize="14sp" android:paddingVertical="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/server" android:textSize="14sp" android:paddingVertical="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:cardCornerRadius="17dp">
+            <LinearLayout android:orientation="vertical" android:padding="14dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:id="@+id/eventTitle" android:text="@string/event_log" android:textStyle="bold" android:textSize="14sp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/eventLog" android:text="@string/no_events" android:textSize="12sp" android:layout_marginTop="8dp" android:lineSpacingExtra="3dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView android:id="@+id/warning" android:textSize="12sp" android:gravity="center" android:textColor="?android:textColorSecondary" android:layout_marginTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/testResult" android:textSize="11sp" android:gravity="center" android:textColor="?android:textColorSecondary" android:layout_marginTop="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
     </LinearLayout>
 </ScrollView>
